@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - Vita Municipal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/api-config.js"></script>
+  <script src="../assets/js/frontend-api.js"></script>
+  <style>
+    .register-container { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem 0; }
+    .register-card { box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-radius: 10px; overflow: hidden; }
+    .register-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; text-align: center; }
+    .register-body { padding: 2rem; }
+    .form-control:focus, .form-select:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25); }
+    .btn-register { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 0.75rem; font-weight: 500; }
+    .btn-register:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+    .progress-step { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+    .progress-item { flex: 1; text-align: center; position: relative; }
+    .progress-item.active .step-number { background: #667eea; color: white; }
+    .step-number { display: inline-block; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: #e9ecef; color: #333; font-weight: bold; margin-bottom: 0.5rem; }
+    .password-strength { height: 5px; background: #e9ecef; border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
+    .password-strength-bar { height: 100%; width: 0%; transition: all 0.3s; }
+    .password-strength-bar.weak { width: 33%; background: #dc3545; }
+    .password-strength-bar.fair { width: 66%; background: #ffc107; }
+    .password-strength-bar.strong { width: 100%; background: #28a745; }
+  </style>
+</head>
+<body class="register-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card register-card">
+          <div class="register-header">
+            <i class="fas fa-user-plus" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+            <h2 class="mb-2">Create Account</h2>
+            <p class="mb-0">Join Vita Municipal Smart Portal</p>
+          </div>
+          
+          <div class="register-body">
+            <!-- Error/Success Alert -->
+            <div id="alertMessage"></div>
+            
+            <form id="registerForm">
+              <!-- Full Name -->
+              <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-user"></i></span>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="name" 
+                    placeholder="Enter your full name"
+                    required
+                  >
+                </div>
+              </div>
+              
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                  <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    placeholder="your.email@example.com"
+                    required
+                  >
+                </div>
+              </div>
+              
+              <!-- Mobile Number -->
+              <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile Number</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="fas fa-phone"></i>
+                  </span>
+                  <input 
+                    type="tel" 
+                    class="form-control" 
+                    id="mobile" 
+                    placeholder="10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    required
+                  >
+                </div>
+              </div>
+              
+              <!-- Password -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password" 
+                    placeholder="Enter strong password"
+                    required
+                  >
+                  <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                <div class="password-strength">
+                  <div class="password-strength-bar"></div>
+                </div>
+                <small class="text-muted" id="passwordStrengthText">Minimum 6 characters</small>
+              </div>
+              
+              <!-- Terms -->
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">
+                  I agree to the <a href="#" class="text-decoration-none">Terms & Conditions</a>
+                </label>
+              </div>
+              
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-register w-100 text-white mb-3">
+                <i class="fas fa-user-check me-2"></i>Create Account
+              </button>
+            </form>
+            
+            <!-- Login Link -->
+            <p class="text-center mb-0">
+              Already have an account? 
+              <a href="login.html" class="text-decoration-none fw-bold">Sign in</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+    
+    // Password strength indicator
+    document.getElementById('password').addEventListener('input', function() {
+      const password = this.value;
+      const strengthBar = document.querySelector('.password-strength-bar');
+      const strengthText = document.getElementById('passwordStrengthText');
+      
+      let strength = 'weak';
+      let score = 0;
+      
+      if (password.length >= 6) score++;
+      if (password.length >= 10) score++;
+      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+      if (/[0-9]/.test(password)) score++;
+      if (/[^a-zA-Z0-9]/.test(password)) score++;
+      
+      if (score <= 1) strength = 'weak';
+      else if (score <= 3) strength = 'fair';
+      else strength = 'strong';
+      
+      strengthBar.className = 'password-strength-bar ' + strength;
+      strengthText.textContent = strength.charAt(0).toUpperCase() + strength.slice(1) + ' password';
+    });
+    
+    // Handle registration
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const password = document.getElementById('password').value;
+      const alertDiv = document.getElementById('alertMessage');
+      const submitBtn = this.querySelector('button[type="submit"]');
+      
+      // Validate inputs
+      if (!name || !email || !mobile || !password) {
+        showAlert('Please fill all required fields', 'warning', alertDiv);
+        return;
+      }
+      
+      if (password.length < 6) {
+        showAlert('Password must be at least 6 characters', 'warning', alertDiv);
+        return;
+      }
+      
+      if (!/[0-9]{10}/.test(mobile)) {
+        showAlert('Mobile number must be 10 digits', 'warning', alertDiv);
+        return;
+      }
+      
+      // Show loading
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Creating account...';
+      
+      try {
+        const response = await FrontendAPI.register({ name, email, mobile, password });
+        
+        if (response.ok && response.data && response.data.success) {
+          // Save token if returned
+          if (response.data.data && response.data.data.token) {
+            FrontendAPI.setToken(response.data.data.token);
+            if (response.data.data.user) {
+              FrontendAPI.setUser(response.data.data.user);
+            }
+          }
+          
+          showAlert('✅ Registration successful! Redirecting to dashboard...', 'success', alertDiv);
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1000);
+        } else {
+          let errorMsg = 'Registration failed. Please try again.';
+          
+          if (response.data && response.data.message) {
+            errorMsg = response.data.message;
+          } else if (response.data && response.data.errors) {
+            errorMsg = response.data.errors.map(e => e.msg || e).join(', ');
+          } else if (response.error === 'timeout') {
+            errorMsg = '⏱️ Request timeout - Backend server not responding';
+          } else if (response.error === 'network_error') {
+            errorMsg = '🌐 Network error - Cannot reach backend server';
+          }
+          
+          showAlert('❌ ' + errorMsg, 'danger', alertDiv);
+        }
+      } catch (error) {
+        showAlert('❌ An unexpected error occurred', 'danger', alertDiv);
+        console.error('Registration error:', error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    });
+    
+    function showAlert(message, type, container) {
+      container.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>`;
+    }
+  </script>
+</body>
+</html>

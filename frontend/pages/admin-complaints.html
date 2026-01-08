@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Manage Complaints</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/api-config.js"></script>
+  <script src="../assets/js/frontend-api.js"></script>
+</head>
+<body>
+  <div class="container py-4">
+    <h2>Manage Complaints (Admin)</h2>
+    <div id="adminMessage"></div>
+    <table class="table table-striped mt-3">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Ward</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="complaintsBody"></tbody>
+    </table>
+  </div>
+
+<script>
+(async function(){
+  const profileRes = await FrontendAPI.getProfile();
+  if (!profileRes.ok || !profileRes.data || !profileRes.data.data || profileRes.data.data.user.role !== 'admin') {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  const load = async ()=>{
+    const res = await FrontendAPI.getAllComplaints();
+    const body = document.getElementById('complaintsBody');
+    body.innerHTML = '';
+    if (!res.ok) {
+      document.getElementById('adminMessage').innerHTML = '<div class="alert alert-danger">Failed to load complaints</div>';
+      return;
+    }
+    const rows = (res.data && res.data.data && res.data.data.complaints) ? res.data.data.complaints : (res.data && res.data.complaints) ? res.data.complaints : [];
+    rows.forEach(c=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${c.id}</td>
+        <td>${c.title}</td>
+        <td>${c.category}</td>
+        <td>${c.ward || ''}</td>
+        <td>
+          <select class="form-select form-select-sm status-select" data-id="${c.id}">
+            <option value="pending" ${c.status==='pending'?'selected':''}>Pending</option>
+            <option value="in_progress" ${c.status==='in_progress'?'selected':''}>In Progress</option>
+            <option value="resolved" ${c.status==='resolved'?'selected':''}>Resolved</option>
+            <option value="rejected" ${c.status==='rejected'?'selected':''}>Rejected</option>
+          </select>
+        </td>
+        <td><button class="btn btn-sm btn-primary save-status" data-id="${c.id}">Save</button></td>
+      `;
+      body.appendChild(tr);
+    });
+
+    document.querySelectorAll('.save-status').forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        const id = btn.getAttribute('data-id');
+        const sel = document.querySelector(`.status-select[data-id="${id}"]`);
+        const status = sel.value;
+        const resp = await FrontendAPI.updateComplaintStatus(id, { status });
+        if (resp.ok) {
+          btn.innerText = 'Saved';
+          setTimeout(()=>btn.innerText = 'Save', 1200);
+        } else {
+          alert((resp.data && resp.data.message) ? resp.data.message : 'Failed to update status');
+        }
+      });
+    });
+  };
+
+  load();
+})();
+</script>
+</body>
+</html>

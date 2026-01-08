@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Register Complaint - Vita Municipal Corporation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header" role="banner">
+        <div class="container-fluid">
+            <div class="row align-items-center py-3">
+                <div class="col-md-3 col-6">
+                    <div class="logo-section">
+                        <img src="../assets/images/logo.png" alt="Vita Municipal Corporation Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="logo-text" style="display:none;">
+                            <h1 class="logo-title" data-en="Vita Municipal Corporation" data-mr="विटा नगरपालिका">Vita Municipal Corporation</h1>
+                            <p class="logo-subtitle" data-en="Smart Digital Portal" data-mr="स्मार्ट डिजिटल पोर्टल">Smart Digital Portal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 mt-3 mt-md-0">
+                    <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+                        <ul class="nav-list">
+                            <li><a href="../index.html" class="nav-link" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                            <li><a href="services.html" class="nav-link" data-en="Services" data-mr="सेवा">Services</a></li>
+                            <li><a href="complaints.html" class="nav-link active" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                            <li><a href="notices.html" class="nav-link" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="col-md-3 col-6 text-end">
+                    <div class="lang-toggle-wrapper">
+                        <button class="btn lang-toggle" id="langToggle" aria-label="Switch Language">
+                            <i class="fas fa-language"></i>
+                            <span id="langText" data-en="Marathi" data-mr="English">Marathi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb-nav py-2 bg-light">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="../index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page" data-en="Register Complaint" data-mr="तक्रार नोंदवा">Register Complaint</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header py-4 bg-primary text-white">
+        <div class="container">
+            <h1 class="page-title" data-en="Register Complaint" data-mr="तक्रार नोंदवा">Register Complaint</h1>
+            <p class="page-subtitle" data-en="Report issues and track resolution status" data-mr="समस्या नोंदवा आणि निराकरण स्थिती ट्रॅक करा">Report issues and track resolution status</p>
+        </div>
+    </section>
+
+    <!-- Complaint Form Section -->
+    <section class="complaint-form-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="form-card">
+                        <form id="complaintForm" novalidate>
+                            <!-- Personal Information -->
+                            <div class="form-section">
+                                <h3 class="form-section-title" data-en="Personal Information" data-mr="वैयक्तिक माहिती">Personal Information</h3>
+                                
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label" data-en="Full Name" data-mr="पूर्ण नाव">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" required aria-required="true">
+                                    <div class="invalid-feedback" data-en="Please enter your full name" data-mr="कृपया आपले पूर्ण नाव प्रविष्ट करा">Please enter your full name</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="mobile" class="form-label" data-en="Mobile Number" data-mr="मोबाइल नंबर">Mobile Number <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="mobile" name="mobile" pattern="[0-9]{10}" required aria-required="true">
+                                    <div class="invalid-feedback" data-en="Please enter a valid 10-digit mobile number" data-mr="कृपया वैध 10-अंकी मोबाइल नंबर प्रविष्ट करा">Please enter a valid 10-digit mobile number</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label" data-en="Email Address" data-mr="ईमेल पत्ता">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email">
+                                    <div class="invalid-feedback" data-en="Please enter a valid email address" data-mr="कृपया वैध ईमेल पत्ता प्रविष्ट करा">Please enter a valid email address</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="address" class="form-label" data-en="Address" data-mr="पत्ता">Address <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="address" name="address" rows="3" required aria-required="true"></textarea>
+                                    <div class="invalid-feedback" data-en="Please enter your address" data-mr="कृपया आपला पत्ता प्रविष्ट करा">Please enter your address</div>
+                                </div>
+                            </div>
+
+                            <!-- Complaint Details -->
+                            <div class="form-section">
+                                <h3 class="form-section-title" data-en="Complaint Details" data-mr="तक्रार तपशील">Complaint Details</h3>
+                                
+                                <div class="mb-3">
+                                    <label for="category" class="form-label" data-en="Complaint Category" data-mr="तक्रार श्रेणी">Complaint Category <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="category" name="category" required aria-required="true">
+                                        <option value="" data-en="Select Category" data-mr="श्रेणी निवडा">Select Category</option>
+                                        <option value="water" data-en="Water Supply" data-mr="पाणी पुरवठा">Water Supply</option>
+                                        <option value="sanitation" data-en="Sanitation & Waste" data-mr="स्वच्छता आणि कचरा">Sanitation & Waste</option>
+                                        <option value="streetlight" data-en="Street Lights" data-mr="रस्ता दिवे">Street Lights</option>
+                                        <option value="roads" data-en="Roads & Infrastructure" data-mr="रस्ते आणि पायाभूत सुविधा">Roads & Infrastructure</option>
+                                        <option value="drainage" data-en="Drainage" data-mr="नाली">Drainage</option>
+                                        <option value="parks" data-en="Parks & Gardens" data-mr="उद्याने आणि बागा">Parks & Gardens</option>
+                                        <option value="other" data-en="Other" data-mr="इतर">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback" data-en="Please select a complaint category" data-mr="कृपया तक्रार श्रेणी निवडा">Please select a complaint category</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="complaintTitle" class="form-label" data-en="Complaint Title" data-mr="तक्रार शीर्षक">Complaint Title <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="complaintTitle" name="complaintTitle" required aria-required="true">
+                                    <div class="invalid-feedback" data-en="Please enter complaint title" data-mr="कृपया तक्रार शीर्षक प्रविष्ट करा">Please enter complaint title</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="complaintDescription" class="form-label" data-en="Complaint Description" data-mr="तक्रार वर्णन">Complaint Description <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="complaintDescription" name="complaintDescription" rows="5" required aria-required="true"></textarea>
+                                    <div class="invalid-feedback" data-en="Please describe your complaint in detail" data-mr="कृपया आपली तक्रार तपशीलवार वर्णन करा">Please describe your complaint in detail</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="ward" class="form-label" data-en="Ward" data-mr="वार्ड">Ward <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="ward" name="ward" required aria-required="true">
+                                    <div class="invalid-feedback" data-en="Please enter your ward" data-mr="कृपया आपला वार्ड प्रविष्ट करा">Please enter your ward</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="location" class="form-label" data-en="Location/Address of Issue" data-mr="समस्येचा पत्ता/स्थान">Location/Address of Issue <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="location" name="location" required aria-required="true">
+                                    <div class="invalid-feedback" data-en="Please enter the location of the issue" data-mr="कृपया समस्येचे स्थान प्रविष्ट करा">Please enter the location of the issue</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="priority" class="form-label" data-en="Priority" data-mr="प्राथमिकता">Priority <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="priority" name="priority">
+                                        <option value="medium">Medium</option>
+                                        <option value="low">Low</option>
+                                        <option value="high">High</option>
+                                        <option value="urgent">Urgent</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="complaintPhoto" class="form-label" data-en="Upload Photo (Optional)" data-mr="फोटो अपलोड करा (पर्यायी)">Upload Photo (Optional)</label>
+                                    <input type="file" class="form-control" id="complaintPhoto" name="attachments" accept="image/*" multiple>
+                                    <small class="form-text text-muted" data-en="Maximum file size per file: 5MB. Supported formats: JPG, PNG" data-mr="कमाल फाइल आकार प्रति फाईल: 5MB. समर्थित स्वरूप: JPG, PNG">Maximum file size per file: 5MB. Supported formats: JPG, PNG</small>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="form-actions mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg w-100" data-en="Submit Complaint" data-mr="तक्रार सबमिट करा">Submit Complaint</button>
+                            </div>
+                        </form>
+
+                        <!-- Success Message -->
+                        <div id="successMessage" class="alert alert-success mt-4" style="display: none;" role="alert">
+                            <h4 class="alert-heading" data-en="Complaint Registered Successfully!" data-mr="तक्रार यशस्वीरित्या नोंदवली!">Complaint Registered Successfully!</h4>
+                            <p data-en="Your complaint has been registered. Your Complaint ID is:" data-mr="आपली तक्रार नोंदवली गेली आहे. आपला तक्रार आयडी आहे:">Your complaint has been registered. Your Complaint ID is: <strong id="complaintId"></strong></p>
+                            <hr>
+                            <p class="mb-0" data-en="You will receive SMS/Email notifications about the status of your complaint." data-mr="आपल्या तक्रारीच्या स्थितीबद्दल आपल्याला SMS/ईमेल सूचना मिळतील.">You will receive SMS/Email notifications about the status of your complaint.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer py-5 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Contact Information" data-mr="संपर्क माहिती">Contact Information</h5>
+                    <ul class="footer-list">
+                        <li><i class="fas fa-map-marker-alt me-2"></i><span data-en="Vita Municipal Corporation, Vita, Maharashtra" data-mr="विटा नगरपालिका, विटा, महाराष्ट्र">Vita Municipal Corporation, Vita, Maharashtra</span></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+91234567890">+91 234 567 890</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:info@vitamunicipal.gov.in">info@vitamunicipal.gov.in</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Quick Links" data-mr="द्रुत लिंक">Quick Links</h5>
+                    <ul class="footer-list">
+                        <li><a href="../index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                        <li><a href="services.html" data-en="Services" data-mr="सेवा">Services</a></li>
+                        <li><a href="complaints.html" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                        <li><a href="notices.html" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title" data-en="Office Hours" data-mr="कार्यालयीन वेळ">Office Hours</h5>
+                    <ul class="footer-list">
+                        <li data-en="Monday to Friday: 9:00 AM - 6:00 PM" data-mr="सोमवार ते शुक्रवार: सकाळी ९:०० - संध्याकाळी ६:००">Monday to Friday: 9:00 AM - 6:00 PM</li>
+                        <li data-en="Saturday: 9:00 AM - 2:00 PM" data-mr="शनिवार: सकाळी ९:०० - दुपारी २:००">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li data-en="Sunday: Closed" data-mr="रविवार: बंद">Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0" data-en="&copy; 2024 Vita Municipal Corporation. All rights reserved." data-mr="&copy; २०२४ विटा नगरपालिका. सर्व हक्क सुरक्षित.">&copy; 2024 Vita Municipal Corporation. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Config + Custom JS -->
+    <script src="../assets/js/api-config.js"></script>
+    <script src="../assets/js/frontend-api.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+    // Require authentication and handle complaint form submission
+    (async function(){
+        // Ensure user is authenticated before allowing complaint submission
+        try {
+            if (!window.FrontendAPI || !window.FrontendAPI.getProfile) {
+                // If API not loaded yet, allow page to load and Main JS will handle submission.
+                return;
+            }
+            const profileRes = await FrontendAPI.getProfile();
+            if (!profileRes.ok) {
+                // user not logged in — redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+        } catch (e) {
+            // If profile check fails silently, do not block the user; allow main.js to show errors on submit
+            console.error('Profile check failed', e);
+        }
+    })();
+    </script>
+</body>
+</html>
+
+
+
+
+
+

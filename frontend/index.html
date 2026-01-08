@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Vita Municipal Corporation - Smart Digital Portal</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- API Configuration -->
+    <script src="assets/js/api-config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header" role="banner">
+        <div class="container-fluid">
+            <div class="row align-items-center py-3">
+                <div class="col-md-3 col-6">
+                    <div class="logo-section">
+                        <img src="assets/images/logo.png" alt="Vita Municipal Corporation Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="logo-text" style="display:none;">
+                            <h1 class="logo-title" data-en="Vita Municipal Corporation" data-mr="विटा नगरपालिका">Vita Municipal Corporation</h1>
+                            <p class="logo-subtitle" data-en="Smart Digital Portal" data-mr="स्मार्ट डिजिटल पोर्टल">Smart Digital Portal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 mt-3 mt-md-0">
+                    <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+                        <ul class="nav-list">
+                            <li><a href="index.html" class="nav-link active" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                            <li><a href="pages/services.html" class="nav-link" data-en="Services" data-mr="सेवा">Services</a></li>
+                            <li><a href="pages/complaints.html" class="nav-link" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                            <li><a href="pages/notices.html" class="nav-link" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                        </ul>
+                    </nav>
+                <div class="col-md-3 col-6 text-end">
+  <div class="d-flex justify-content-end gap-2">
+    <button class="btn lang-toggle me-2" id="langToggle" aria-label="Switch Language">
+      <i class="fas fa-language"></i>
+      <span id="langText" data-en="Marathi" data-mr="English">Marathi</span>
+    </button>
+    <a href="pages/login.html" class="btn btn-primary">
+      <i class="fas fa-sign-in-alt me-1"></i>Login
+    </a>
+  </div>
+</div>
+                </div>
+                <div class="col-md-3 col-6 text-end">
+                    <div class="lang-toggle-wrapper">
+                        <button class="btn lang-toggle" id="langToggle" aria-label="Switch Language">
+                            <i class="fas fa-language"></i>
+                            <span id="langText" data-en="Marathi" data-mr="English">Marathi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" role="main">
+        <div class="container">
+            <div class="row align-items-center min-vh-50">
+                <div class="col-lg-6">
+                    <h1 class="hero-title" data-en="Welcome to Vita Municipal Corporation" data-mr="विटा नगरपालिकेत आपले स्वागत आहे">Welcome to Vita Municipal Corporation</h1>
+                    <p class="hero-subtitle" data-en="Your trusted partner in digital governance. Access services, register complaints, and stay informed - all from the comfort of your home." data-mr="डिजिटल शासनातील आपला विश्वासू भागीदार. सेवा मिळवा, तक्रारी नोंदवा आणि माहिती मिळवा - आपल्या घरातूनच.">Your trusted partner in digital governance. Access services, register complaints, and stay informed - all from the comfort of your home.</p>
+                    <div class="hero-buttons mt-4">
+                        <a href="pages/services.html" class="btn btn-primary btn-lg me-3" data-en="View Services" data-mr="सेवा पहा">View Services</a>
+                        <a href="pages/complaints.html" class="btn btn-outline-primary btn-lg" data-en="Register Complaint" data-mr="तक्रार नोंदवा">Register Complaint</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                    <div class="hero-image">
+                        <i class="fas fa-city hero-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Services Section -->
+    <section class="services-section py-5" id="services">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-en="Citizen Services" data-mr="नागरिक सेवा">Citizen Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3 class="service-title" data-en="Birth Certificate" data-mr="जन्म प्रमाणपत्र">Birth Certificate</h3>
+                        <p class="service-desc" data-en="Apply online for birth certificate" data-mr="जन्म प्रमाणपत्रासाठी ऑनलाइन अर्ज करा">Apply online for birth certificate</p>
+                        <a href="pages/services.html#birth-cert" class="btn btn-sm btn-outline-primary" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="service-title" data-en="Death Certificate" data-mr="मृत्यू प्रमाणपत्र">Death Certificate</h3>
+                        <p class="service-desc" data-en="Apply online for death certificate" data-mr="मृत्यू प्रमाणपत्रासाठी ऑनलाइन अर्ज करा">Apply online for death certificate</p>
+                        <a href="pages/services.html#death-cert" class="btn btn-sm btn-outline-primary" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="service-title" data-en="Property Tax" data-mr="मालमत्ता कर">Property Tax</h3>
+                        <p class="service-desc" data-en="Pay property tax online" data-mr="ऑनलाइन मालमत्ता कर भरा">Pay property tax online</p>
+                        <a href="pages/services.html#property-tax" class="btn btn-sm btn-outline-primary" data-en="Pay Now" data-mr="आता भरा">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3 class="service-title" data-en="Water Bill" data-mr="पाणी बिल">Water Bill</h3>
+                        <p class="service-desc" data-en="Pay water bill online" data-mr="ऑनलाइन पाणी बिल भरा">Pay water bill online</p>
+                        <a href="pages/services.html#water-bill" class="btn btn-sm btn-outline-primary" data-en="Pay Now" data-mr="आता भरा">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3 class="service-title" data-en="Building Plan" data-mr="इमारत योजना">Building Plan</h3>
+                        <p class="service-desc" data-en="Apply for building plan approval" data-mr="इमारत योजना मंजुरीसाठी अर्ज करा">Apply for building plan approval</p>
+                        <a href="pages/services.html#building-plan" class="btn btn-sm btn-outline-primary" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="service-title" data-en="Trade License" data-mr="व्यापार परवाना">Trade License</h3>
+                        <p class="service-desc" data-en="Apply for trade license" data-mr="व्यापार परवान्यासाठी अर्ज करा">Apply for trade license</p>
+                        <a href="pages/services.html#trade-license" class="btn btn-sm btn-outline-primary" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Board Section -->
+    <section class="notices-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-en="Latest Notices" data-mr="नवीनतम सूचना">Latest Notices</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div id="noticesContainer" class="notices-list">
+                        <!-- Notices will be loaded dynamically from JSON -->
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="pages/notices.html" class="btn btn-primary" data-en="View All Notices" data-mr="सर्व सूचना पहा">View All Notices</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-en="City Gallery" data-mr="शहर गॅलरी">City Gallery</h2>
+            <div class="row g-3">
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="openImageModal('assets/images/gallery1.jpg', 'City Infrastructure')">
+                        <img src="assets/images/gallery1.jpg" alt="City Infrastructure" class="img-fluid" onerror="this.src='https://via.placeholder.com/400x300?text=City+Infrastructure'">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="openImageModal('assets/images/gallery2.jpg', 'Public Park')">
+                        <img src="assets/images/gallery2.jpg" alt="Public Park" class="img-fluid" onerror="this.src='https://via.placeholder.com/400x300?text=Public+Park'">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="openImageModal('assets/images/gallery3.jpg', 'Municipal Office')">
+                        <img src="assets/images/gallery3.jpg" alt="Municipal Office" class="img-fluid" onerror="this.src='https://via.placeholder.com/400x300?text=Municipal+Office'">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">Image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" alt="" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer py-5 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Contact Information" data-mr="संपर्क माहिती">Contact Information</h5>
+                    <ul class="footer-list">
+                        <li><i class="fas fa-map-marker-alt me-2"></i><span data-en="Vita Municipal Corporation, Vita, Maharashtra" data-mr="विटा नगरपालिका, विटा, महाराष्ट्र">Vita Municipal Corporation, Vita, Maharashtra</span></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+91234567890">+91 234 567 890</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:info@vitamunicipal.gov.in">info@vitamunicipal.gov.in</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Quick Links" data-mr="द्रुत लिंक">Quick Links</h5>
+                    <ul class="footer-list">
+                        <li><a href="index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                        <li><a href="pages/services.html" data-en="Services" data-mr="सेवा">Services</a></li>
+                        <li><a href="pages/complaints.html" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                        <li><a href="pages/notices.html" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title" data-en="Office Hours" data-mr="कार्यालयीन वेळ">Office Hours</h5>
+                    <ul class="footer-list">
+                        <li data-en="Monday to Friday: 9:00 AM - 6:00 PM" data-mr="सोमवार ते शुक्रवार: सकाळी ९:०० - संध्याकाळी ६:००">Monday to Friday: 9:00 AM - 6:00 PM</li>
+                        <li data-en="Saturday: 9:00 AM - 2:00 PM" data-mr="शनिवार: सकाळी ९:०० - दुपारी २:००">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li data-en="Sunday: Closed" data-mr="रविवार: बंद">Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0" data-en="&copy; 2024 Vita Municipal Corporation. All rights reserved." data-mr="&copy; २०२४ विटा नगरपालिका. सर्व हक्क सुरक्षित.">&copy; 2024 Vita Municipal Corporation. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Frontend API helper and App -->
+    <script src="assets/js/frontend-api.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+

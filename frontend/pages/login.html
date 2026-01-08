@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Vita Municipal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/api-config.js"></script>
+  <script src="../assets/js/frontend-api.js"></script>
+  <style>
+    .login-container { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .login-card { box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-radius: 10px; overflow: hidden; }
+    .login-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; text-align: center; }
+    .login-body { padding: 2rem; }
+    .form-control:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25); }
+    .btn-login { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 0.75rem; font-weight: 500; }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+    .form-check-input:checked { background-color: #667eea; border-color: #667eea; }
+    .forgot-password { font-size: 0.9rem; }
+    .divider { position: relative; text-align: center; margin: 1.5rem 0; }
+    .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ddd; }
+    .divider span { position: relative; background: white; padding: 0 1rem; }
+  </style>
+</head>
+<body class="login-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="card login-card">
+          <div class="login-header">
+            <i class="fas fa-building" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+            <h2 class="mb-2">Vita Municipal</h2>
+            <p class="mb-0">Smart Digital Portal</p>
+          </div>
+          
+          <div class="login-body">
+            <h4 class="mb-4" id="loginTitle">Sign In to Your Account</h4>
+            
+            <!-- Error/Success Alert -->
+            <div id="alertMessage"></div>
+            
+            <form id="loginForm">
+              <!-- Email Input -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                  <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    placeholder="your.email@example.com"
+                    required
+                  >
+                </div>
+              </div>
+              
+              <!-- Password Input -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password" 
+                    placeholder="Enter your password"
+                    required
+                  >
+                  <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              
+              <!-- Remember Me & Forgot Password -->
+              <div class="row mb-3">
+                <div class="col-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                  </div>
+                </div>
+                <div class="col-6 text-end">
+                  <a href="#" class="forgot-password text-decoration-none">Forgot password?</a>
+                </div>
+              </div>
+              
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-login w-100 text-white mb-3">
+                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+              </button>
+            </form>
+            
+            <!-- Divider -->
+            <div class="divider"><span>or</span></div>
+            
+            <!-- Register Link -->
+            <p class="text-center mb-0">
+              Don't have an account? 
+              <a href="register.html" class="text-decoration-none fw-bold">Create one</a>
+            </p>
+            
+            <!-- Demo Credentials -->
+            <div class="alert alert-info alert-sm mt-3 mb-0" role="alert">
+              <strong>Demo Login:</strong><br>
+              Email: admin@municipal.local<br>
+              Password: admin@123
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+    
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const alertDiv = document.getElementById('alertMessage');
+      const submitBtn = this.querySelector('button[type="submit"]');
+      
+      // Validate inputs
+      if (!email || !password) {
+        showAlert('Please enter both email and password', 'warning', alertDiv);
+        return;
+      }
+      
+      // Show loading state
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Signing in...';
+      
+      try {
+        // Call login API
+        const response = await FrontendAPI.login({ email, password });
+        
+        if (response.ok && response.data && response.data.data && response.data.data.token) {
+          // Save token and user
+          FrontendAPI.setToken(response.data.data.token);
+          if (response.data.data.user) {
+            FrontendAPI.setUser(response.data.data.user);
+          }
+          
+          showAlert('✅ Login successful! Redirecting...', 'success', alertDiv);
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 800);
+        } else {
+          // Handle error
+          let errorMsg = 'Login failed. Please try again.';
+          
+          if (response.data && response.data.message) {
+            errorMsg = response.data.message;
+          } else if (response.data && response.data.errors) {
+            errorMsg = response.data.errors.map(e => e.msg || e).join(', ');
+          } else if (response.error === 'timeout') {
+            errorMsg = '⏱️ Request timeout - Backend server may not be running at ' + API_CONFIG.API_BASE_URL;
+          } else if (response.error === 'network_error') {
+            errorMsg = '🌐 Network error - Cannot reach backend server at ' + API_CONFIG.API_BASE_URL;
+          }
+          
+          showAlert('❌ ' + errorMsg, 'danger', alertDiv);
+        }
+      } catch (error) {
+        showAlert('❌ An unexpected error occurred: ' + error.message, 'danger', alertDiv);
+        console.error('Login error:', error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    });
+    
+    // Helper function to show alerts
+    function showAlert(message, type, container) {
+      container.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>`;
+    }
+  </script>
+</body>
+</html>

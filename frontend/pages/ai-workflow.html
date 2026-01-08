@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Workflow Dashboard</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/ai-workflow.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>AI Workflow — Municipal Insights</h1>
+      <nav class="top-nav">
+        <a href="/index.html">Home</a>
+        <a href="/pages/ai-workflow.html" class="active">AI Workflow</a>
+        <a href="/pages/services.html">Services</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card form-card">
+      <h2>Submit AI Job</h2>
+      <p class="muted">Upload optional file or run prediction by ward.</p>
+
+      <form id="ai-form">
+        <label>Job Type
+          <select id="job_type" name="job_type">
+            <option value="ward_prediction">Ward Prediction</option>
+            <option value="all_wards">All Wards (summary)</option>
+          </select>
+        </label>
+
+        <label>Ward ID (optional)
+          <input id="ward_id" name="ward_id" type="text" placeholder="e.g., W12" />
+        </label>
+
+        <label>Month (optional)
+          <input id="month" name="month" type="number" min="1" max="12" placeholder="1-12" />
+        </label>
+
+        <label>File (optional)
+          <input id="file" name="file" type="file" />
+        </label>
+
+        <div class="actions">
+          <button id="submit-btn" type="submit">Run AI</button>
+          <span id="spinner" class="spinner hidden">Processing…</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card status-card">
+      <h2>Job Status</h2>
+      <div id="status-area">
+        <p class="muted">No job submitted yet.</p>
+      </div>
+    </section>
+
+    <section class="card results-card">
+      <h2>Results</h2>
+      <div id="result-area">
+        <p class="muted">Results will appear here when job completes.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/ai-workflow.js"></script>
+</body>
+</html>

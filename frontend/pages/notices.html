@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Public Notices - Vita Municipal Corporation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header" role="banner">
+        <div class="container-fluid">
+            <div class="row align-items-center py-3">
+                <div class="col-md-3 col-6">
+                    <div class="logo-section">
+                        <img src="../assets/images/logo.png" alt="Vita Municipal Corporation Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="logo-text" style="display:none;">
+                            <h1 class="logo-title" data-en="Vita Municipal Corporation" data-mr="विटा नगरपालिका">Vita Municipal Corporation</h1>
+                            <p class="logo-subtitle" data-en="Smart Digital Portal" data-mr="स्मार्ट डिजिटल पोर्टल">Smart Digital Portal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 mt-3 mt-md-0">
+                    <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+                        <ul class="nav-list">
+                            <li><a href="../index.html" class="nav-link" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                            <li><a href="services.html" class="nav-link" data-en="Services" data-mr="सेवा">Services</a></li>
+                            <li><a href="complaints.html" class="nav-link" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                            <li><a href="notices.html" class="nav-link active" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="col-md-3 col-6 text-end">
+                    <div class="lang-toggle-wrapper">
+                        <button class="btn lang-toggle" id="langToggle" aria-label="Switch Language">
+                            <i class="fas fa-language"></i>
+                            <span id="langText" data-en="Marathi" data-mr="English">Marathi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb-nav py-2 bg-light">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="../index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page" data-en="Notices" data-mr="सूचना">Notices</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header py-4 bg-primary text-white">
+        <div class="container">
+            <h1 class="page-title" data-en="Public Notices" data-mr="सार्वजनिक सूचना">Public Notices</h1>
+            <p class="page-subtitle" data-en="Stay informed about municipal announcements and updates" data-mr="नगरपालिका घोषणा आणि अद्यतनांबद्दल माहिती रहा">Stay informed about municipal announcements and updates</p>
+        </div>
+    </section>
+
+    <!-- Notices Section -->
+    <section class="notices-page-section py-5">
+        <div class="container">
+            <!-- Filter Section -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="searchNotices" placeholder="Search notices..." data-en-placeholder="Search notices..." data-mr-placeholder="सूचना शोधा...">
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <select class="form-select" id="filterCategory">
+                        <option value="all" data-en="All Categories" data-mr="सर्व श्रेणी">All Categories</option>
+                        <option value="public" data-en="Public Notice" data-mr="सार्वजनिक सूचना">Public Notice</option>
+                        <option value="tender" data-en="Tender" data-mr="निविदा">Tender</option>
+                        <option value="circular" data-en="Circular" data-mr="परिपत्रक">Circular</option>
+                        <option value="press" data-en="Press Release" data-mr="प्रेस विज्ञप्ती">Press Release</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Notices Container -->
+            <div id="noticesPageContainer" class="notices-list-page">
+                <!-- Notices will be loaded dynamically from JSON -->
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="alert alert-info text-center" style="display: none;" role="alert">
+                <i class="fas fa-info-circle me-2"></i>
+                <span data-en="No notices found matching your search criteria." data-mr="आपल्या शोध निकषांशी जुळणारी सूचना आढळली नाही.">No notices found matching your search criteria.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer py-5 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Contact Information" data-mr="संपर्क माहिती">Contact Information</h5>
+                    <ul class="footer-list">
+                        <li><i class="fas fa-map-marker-alt me-2"></i><span data-en="Vita Municipal Corporation, Vita, Maharashtra" data-mr="विटा नगरपालिका, विटा, महाराष्ट्र">Vita Municipal Corporation, Vita, Maharashtra</span></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+91234567890">+91 234 567 890</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:info@vitamunicipal.gov.in">info@vitamunicipal.gov.in</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Quick Links" data-mr="द्रुत लिंक">Quick Links</h5>
+                    <ul class="footer-list">
+                        <li><a href="../index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                        <li><a href="services.html" data-en="Services" data-mr="सेवा">Services</a></li>
+                        <li><a href="complaints.html" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                        <li><a href="notices.html" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title" data-en="Office Hours" data-mr="कार्यालयीन वेळ">Office Hours</h5>
+                    <ul class="footer-list">
+                        <li data-en="Monday to Friday: 9:00 AM - 6:00 PM" data-mr="सोमवार ते शुक्रवार: सकाळी ९:०० - संध्याकाळी ६:००">Monday to Friday: 9:00 AM - 6:00 PM</li>
+                        <li data-en="Saturday: 9:00 AM - 2:00 PM" data-mr="शनिवार: सकाळी ९:०० - दुपारी २:००">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li data-en="Sunday: Closed" data-mr="रविवार: बंद">Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0" data-en="&copy; 2024 Vita Municipal Corporation. All rights reserved." data-mr="&copy; २०२४ विटा नगरपालिका. सर्व हक्क सुरक्षित.">&copy; 2024 Vita Municipal Corporation. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+

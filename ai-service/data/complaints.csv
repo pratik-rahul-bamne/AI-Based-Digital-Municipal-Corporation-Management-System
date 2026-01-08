@@ -1,0 +1,27 @@
+complaint_id,ward_id,ward,category,description,status,created_at,updated_at,assigned_to
+COMP001,W001,Ward 1,Water Supply,No water supply for past 3 days in our area,submitted,2024-01-15 10:30:00,2024-01-15 10:30:00,Water Department
+COMP002,W002,Ward 2,Garbage Collection,Garbage not collected for a week,submitted,2024-01-16 14:20:00,2024-01-16 14:20:00,Waste Management
+COMP003,W001,Ward 1,Streetlights,Streetlight not working near main road,in_progress,2024-01-17 09:15:00,2024-01-18 11:00:00,Electrical Department
+COMP004,W003,Ward 3,Water Supply,Low water pressure issue,resolved,2024-01-10 16:45:00,2024-01-12 14:30:00,Water Department
+COMP005,W002,Ward 2,Roads,Pothole on main street causing accidents,in_progress,2024-01-18 08:30:00,2024-01-19 10:15:00,Roads Department
+COMP006,W004,Ward 4,Garbage Collection,Overflowing garbage bins near park,submitted,2024-01-19 12:00:00,2024-01-19 12:00:00,Waste Management
+COMP007,W001,Ward 1,Water Supply,Water quality issue - muddy water,submitted,2024-01-20 15:30:00,2024-01-20 15:30:00,Water Department
+COMP008,W003,Ward 3,Streetlights,Multiple streetlights not working,in_progress,2024-01-21 10:00:00,2024-01-22 09:00:00,Electrical Department
+COMP009,W005,Ward 5,Garbage Collection,Garbage collection vehicle not coming regularly,submitted,2024-01-22 11:20:00,2024-01-22 11:20:00,Waste Management
+COMP010,W002,Ward 2,Water Supply,Water supply timing issue - no water in morning,resolved,2024-01-08 09:00:00,2024-01-10 16:00:00,Water Department
+COMP011,W004,Ward 4,Roads,Need speed breakers near school area,submitted,2024-01-23 14:00:00,2024-01-23 14:00:00,Roads Department
+COMP012,W001,Ward 1,Garbage Collection,Stray animals near garbage dump,submitted,2024-01-24 10:45:00,2024-01-24 10:45:00,Waste Management
+COMP013,W003,Ward 3,Water Supply,Water leakage from main pipeline,resolved,2024-01-05 08:00:00,2024-01-07 12:00:00,Water Department
+COMP014,W005,Ward 5,Streetlights,Streetlight pole damaged and needs repair,in_progress,2024-01-25 13:30:00,2024-01-26 10:00:00,Electrical Department
+COMP015,W002,Ward 2,Garbage Collection,Unpleasant smell from garbage collection point,submitted,2024-01-26 15:00:00,2024-01-26 15:00:00,Waste Management
+COMP016,W004,Ward 4,Water Supply,Irregular water supply during summer,submitted,2024-01-27 09:30:00,2024-01-27 09:30:00,Water Department
+COMP017,W001,Ward 1,Roads,Drainage issue - water logging during rain,submitted,2024-01-28 11:00:00,2024-01-28 11:00:00,Roads Department
+COMP018,W003,Ward 3,Garbage Collection,Garbage burning causing air pollution,submitted,2024-01-29 14:20:00,2024-01-29 14:20:00,Waste Management
+COMP019,W005,Ward 5,Water Supply,Need new water connection for new building,submitted,2024-01-30 10:00:00,2024-01-30 10:00:00,Water Department
+COMP020,W002,Ward 2,Streetlights,LED streetlights needed for better visibility,submitted,2024-02-01 12:30:00,2024-02-01 12:30:00,Electrical Department
+COMP021,W001,Ward 1,Water Supply,Water meter not working properly,resolved,2024-02-02 09:00:00,2024-02-04 15:00:00,Water Department
+COMP022,W004,Ward 4,Garbage Collection,Need more garbage bins in residential area,submitted,2024-02-03 13:00:00,2024-02-03 13:00:00,Waste Management
+COMP023,W003,Ward 3,Roads,Road repair needed after monsoon damage,submitted,2024-02-04 10:30:00,2024-02-04 10:30:00,Roads Department
+COMP024,W005,Ward 5,Water Supply,Water supply cut off without notice,submitted,2024-02-05 14:00:00,2024-02-05 14:00:00,Water Department
+COMP025,W002,Ward 2,Garbage Collection,Garbage truck creating noise early morning,submitted,2024-02-06 11:00:00,2024-02-06 11:00:00,Waste Management
+

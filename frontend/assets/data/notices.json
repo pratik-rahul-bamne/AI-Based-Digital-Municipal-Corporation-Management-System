@@ -1,0 +1,90 @@
+{
+  "notices": [
+    {
+      "id": 1,
+      "title": "Property Tax Payment Deadline Extended",
+      "description": "The deadline for property tax payment has been extended to March 31, 2024. Citizens can pay online through the portal or visit the municipal office.",
+      "category": "public",
+      "date": "2024-01-15",
+      "priority": "high"
+    },
+    {
+      "id": 2,
+      "title": "Tender for Road Construction Work",
+      "description": "Municipal Corporation invites tenders for road construction and repair work in Ward No. 5. Last date for submission: February 15, 2024.",
+      "category": "tender",
+      "date": "2024-01-20",
+      "priority": "medium"
+    },
+    {
+      "id": 3,
+      "title": "Water Supply Schedule Update",
+      "description": "Due to maintenance work, water supply will be affected in areas 1, 2, and 3 on January 25, 2024 from 9 AM to 5 PM. Please store water accordingly.",
+      "category": "circular",
+      "date": "2024-01-22",
+      "priority": "high"
+    },
+    {
+      "id": 4,
+      "title": "New Online Services Launched",
+      "description": "Municipal Corporation is pleased to announce the launch of new online services including birth certificate, death certificate, and trade license applications.",
+      "category": "press",
+      "date": "2024-01-10",
+      "priority": "medium"
+    },
+    {
+      "id": 5,
+      "title": "Garbage Collection Schedule Change",
+      "description": "The garbage collection schedule has been updated. Please check the new timings on our website. Collection will now happen twice a week.",
+      "category": "public",
+      "date": "2024-01-18",
+      "priority": "medium"
+    },
+    {
+      "id": 6,
+      "title": "Tender for Street Light Installation",
+      "description": "Tenders are invited for installation of LED street lights in residential areas. Interested contractors can submit their bids by February 10, 2024.",
+      "category": "tender",
+      "date": "2024-01-25",
+      "priority": "medium"
+    },
+    {
+      "id": 7,
+      "title": "Public Hearing on Budget 2024-25",
+      "description": "A public hearing on the municipal budget for 2024-25 will be held on February 5, 2024 at 3 PM in the municipal hall. All citizens are invited to participate.",
+      "category": "public",
+      "date": "2024-01-28",
+      "priority": "high"
+    },
+    {
+      "id": 8,
+      "title": "Circular: Building Plan Approval Process",
+      "description": "New guidelines for building plan approval have been issued. All applications must now include environmental clearance certificate. Effective from February 1, 2024.",
+      "category": "circular",
+      "date": "2024-01-30",
+      "priority": "high"
+    },
+    {
+      "id": 9,
+      "title": "Press Release: Smart City Initiative",
+      "description": "Vita Municipal Corporation has been selected for the Smart City Mission Phase 2. This will bring digital infrastructure improvements and better citizen services.",
+      "category": "press",
+      "date": "2024-02-01",
+      "priority": "high"
+    },
+    {
+      "id": 10,
+      "title": "Drainage Cleaning Drive",
+      "description": "A special drainage cleaning drive will be conducted from February 10-15, 2024. Citizens are requested to cooperate and avoid parking vehicles in affected areas.",
+      "category": "public",
+      "date": "2024-02-05",
+      "priority": "medium"
+    }
+  ]
+}
+
+
+
+
+
+

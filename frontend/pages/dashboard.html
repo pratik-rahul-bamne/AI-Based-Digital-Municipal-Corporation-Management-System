@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Vita Municipal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/api-config.js"></script>
+  <script src="../assets/js/frontend-api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="../index.html">Vita Municipal</a>
+      <div class="d-flex">
+        <button id="logoutBtn" class="btn btn-outline-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h2>Dashboard</h2>
+    <div id="profileCard" class="card mb-4" style="display:none;"></div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <h4>Your Complaints</h4>
+        <ul id="complaintList" class="list-group"></ul>
+      </div>
+      <div class="col-md-6">
+        <h4>Recent Notices</h4>
+        <ul id="noticeList" class="list-group"></ul>
+      </div>
+    </div>
+
+    <hr />
+    <h3>Analytics & Insights</h3>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Complaints by Ward</h5>
+            <canvas id="wardChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Monthly Trends</h5>
+            <canvas id="monthlyChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Predictive Alerts</h5>
+            <div id="alertsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+async function loadDashboard(){
+  const profileRes = await FrontendAPI.getProfile();
+  const profileCard = document.getElementById('profileCard');
+  if (profileRes.ok && profileRes.data && profileRes.data.data && profileRes.data.data.user) {
+    const user = profileRes.data.data.user;
+    profileCard.style.display = 'block';
+    profileCard.innerHTML = `<div class="card-body"><h5>${user.name}</h5><p>${user.email || ''}</p><p>Role: ${user.role}</p></div>`;
+  } else {
+    // not logged in, redirect to login
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // complaints
+  const complaintsRes = await FrontendAPI.getComplaints();
+  const list = document.getElementById('complaintList');
+  list.innerHTML = '';
+  if (complaintsRes.ok && complaintsRes.data && complaintsRes.data.data) {
+    const items = complaintsRes.data.data.complaints || complaintsRes.data.data;
+    items.forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'list-group-item';
+      li.innerHTML = `<strong>${c.title}</strong><br><small>Status: ${c.status || 'N/A'}</small>`;
+      list.appendChild(li);
+    });
+  } else {
+    list.innerHTML = '<li class="list-group-item">No complaints found</li>';
+  }
+
+  // notices
+  const noticesRes = await FrontendAPI.getNotices();
+  const nlist = document.getElementById('noticeList');
+  nlist.innerHTML = '';
+  if (noticesRes.ok && noticesRes.data && noticesRes.data.data) {
+    const nots = noticesRes.data.data.notices || noticesRes.data.data;
+    nots.slice(0,5).forEach(n => {
+      const li = document.createElement('li');
+      li.className = 'list-group-item';
+      li.innerHTML = `<strong>${n.title}</strong><br><small>${n.published_at ? new Date(n.published_at).toLocaleDateString() : ''}</small>`;
+      nlist.appendChild(li);
+    });
+  } else {
+    nlist.innerHTML = '<li class="list-group-item">No notices found</li>';
+  }
+
+  // Fetch analytics from AI service
+  try {
+    const analyticsRes = await FrontendAPI.getAiDashboardSummary();
+    if (analyticsRes.ok && analyticsRes.data) {
+      const summary = analyticsRes.data;
+
+      // Complaints by ward chart
+      try {
+        const wardChartEl = document.getElementById('wardChart');
+        const labels = summary.complaints_by_ward.heatmap_data.labels || [];
+        const data = summary.complaints_by_ward.heatmap_data.datasets[0].data || [];
+        new Chart(wardChartEl, {
+          type: 'bar',
+          data: { labels, datasets: [{ label: 'Complaints', data, backgroundColor: 'rgba(59,130,246,0.6)'}] },
+          options: { responsive: true }
+        });
+      } catch(e){ console.warn('Ward chart error', e); }
+
+      // Monthly trends chart
+      try {
+        const monthly = summary.monthly_trends.chart_data;
+        const monthlyEl = document.getElementById('monthlyChart');
+        new Chart(monthlyEl, { type: 'line', data: monthly, options: { responsive: true } });
+      } catch(e){ console.warn('Monthly chart error', e); }
+
+      // Predictive alerts (top 10)
+      try {
+        const alertsRes = await FrontendAPI.getAiWardPredictions();
+        const alerts = (alertsRes.ok && alertsRes.data && alertsRes.data.predictions) ? alertsRes.data.predictions : [];
+        const alertsContainer = document.getElementById('alertsContainer');
+        if (alerts.length === 0) alertsContainer.innerHTML = '<p>No alerts</p>';
+        else {
+          const rows = alerts.slice(0, 10).map(a => `<div class="alert alert-warning"><strong>Ward ${a.ward_id}</strong> — Overall risk: ${a.overall_risk} (${a.overall_risk_score})</div>`).join('');
+          alertsContainer.innerHTML = rows;
+        }
+      } catch(e){ console.warn('Alerts error', e); }
+    }
+  } catch(e) { console.warn('Analytics fetch failed', e); }
+}
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{ FrontendAPI.setToken(null); window.location.href='login.html'; });
+
+loadDashboard();
+</script>
+</body>
+</html>

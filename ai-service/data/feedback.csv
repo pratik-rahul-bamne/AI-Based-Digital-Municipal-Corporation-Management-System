@@ -1,0 +1,27 @@
+feedback_id,user_id,complaint_id,feedback_text,rating,created_at
+FB001,USER001,COMP004,Great service! Water pressure issue was resolved quickly. Very satisfied with the response time.,5,2024-01-13 10:00:00
+FB002,USER002,COMP010,Thank you for fixing the water supply timing. Now we get water in the morning as needed.,5,2024-01-11 14:30:00
+FB003,USER003,COMP013,Water leakage was fixed promptly. Good work by the water department.,4,2024-01-08 16:00:00
+FB004,USER004,COMP021,Water meter issue resolved. The staff was helpful and professional.,4,2024-02-05 11:00:00
+FB005,USER005,COMP003,Streetlight issue still not resolved. It's been 2 days and the light is still not working.,2,2024-01-19 18:00:00
+FB006,USER006,COMP005,The pothole is still there. No action taken yet. Very disappointed.,1,2024-01-20 12:00:00
+FB007,USER007,COMP008,Multiple streetlights are still not working. Please fix this urgently.,2,2024-01-23 15:00:00
+FB008,USER008,COMP014,Streetlight pole repair is taking too long. It's a safety concern.,2,2024-01-27 10:00:00
+FB009,USER009,COMP002,Garbage collection improved after complaint. Thank you for the quick action.,4,2024-01-18 09:00:00
+FB010,USER010,COMP006,Garbage bins are still overflowing. The issue is not fully resolved.,2,2024-01-21 14:00:00
+FB011,USER011,COMP009,Garbage collection is now regular. Appreciate the efforts.,4,2024-01-24 11:00:00
+FB012,USER012,COMP012,Stray animals issue partially addressed but needs more attention.,3,2024-01-26 13:00:00
+FB013,USER013,COMP015,The smell from garbage point is still there. Need better waste management.,2,2024-01-28 16:00:00
+FB014,USER014,COMP018,Garbage burning issue needs immediate attention. It's affecting our health.,1,2024-01-30 10:00:00
+FB015,USER015,COMP022,More garbage bins were installed. Good initiative by the municipality.,4,2024-02-04 12:00:00
+FB016,USER016,COMP001,Water supply issue not resolved yet. It's been 5 days without water.,1,2024-01-20 15:00:00
+FB017,USER017,COMP007,Water quality is still poor. The water is muddy and not safe to drink.,1,2024-01-22 11:00:00
+FB018,USER018,COMP016,Irregular water supply is a major problem. Need permanent solution.,2,2024-01-29 14:00:00
+FB019,USER019,COMP024,Water supply was cut without any prior notice. This is very inconvenient.,2,2024-02-06 09:00:00
+FB020,USER020,COMP017,Drainage issue needs urgent attention before monsoon season.,3,2024-01-30 13:00:00
+FB021,USER021,COMP023,Road repair work has started. Hope it gets completed soon.,3,2024-02-05 15:00:00
+FB022,USER022,COMP011,Speed breakers installed near school. Great for children's safety.,5,2024-01-25 10:00:00
+FB023,USER023,COMP020,LED streetlights request noted. Waiting for implementation.,3,2024-02-02 12:00:00
+FB024,USER024,COMP019,New water connection process is smooth. Documents were processed quickly.,4,2024-02-01 16:00:00
+FB025,USER025,COMP025,Garbage truck noise issue needs to be addressed. It disturbs sleep.,2,2024-02-07 10:00:00
+

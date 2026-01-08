@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Citizen Services - Vita Municipal Corporation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header" role="banner">
+        <div class="container-fluid">
+            <div class="row align-items-center py-3">
+                <div class="col-md-3 col-6">
+                    <div class="logo-section">
+                        <img src="../assets/images/logo.png" alt="Vita Municipal Corporation Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="logo-text" style="display:none;">
+                            <h1 class="logo-title" data-en="Vita Municipal Corporation" data-mr="विटा नगरपालिका">Vita Municipal Corporation</h1>
+                            <p class="logo-subtitle" data-en="Smart Digital Portal" data-mr="स्मार्ट डिजिटल पोर्टल">Smart Digital Portal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 mt-3 mt-md-0">
+                    <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+                        <ul class="nav-list">
+                            <li><a href="../index.html" class="nav-link" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                            <li><a href="services.html" class="nav-link active" data-en="Services" data-mr="सेवा">Services</a></li>
+                            <li><a href="complaints.html" class="nav-link" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                            <li><a href="notices.html" class="nav-link" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="col-md-3 col-6 text-end">
+                    <div class="lang-toggle-wrapper">
+                        <button class="btn lang-toggle" id="langToggle" aria-label="Switch Language">
+                            <i class="fas fa-language"></i>
+                            <span id="langText" data-en="Marathi" data-mr="English">Marathi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb-nav py-2 bg-light">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="../index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page" data-en="Services" data-mr="सेवा">Services</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header py-4 bg-primary text-white">
+        <div class="container">
+            <h1 class="page-title" data-en="Citizen Services" data-mr="नागरिक सेवा">Citizen Services</h1>
+            <p class="page-subtitle" data-en="Access all municipal services online" data-mr="सर्व नगरपालिका सेवा ऑनलाइन मिळवा">Access all municipal services online</p>
+        </div>
+    </section>
+
+    <!-- Services Content -->
+    <section class="services-content py-5">
+        <div class="container">
+            <!-- Birth Certificate -->
+            <div class="service-detail-card mb-5" id="birth-cert">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="service-detail-title" data-en="Birth Certificate" data-mr="जन्म प्रमाणपत्र">Birth Certificate</h2>
+                        <p class="service-detail-desc" data-en="Apply for birth certificate online. Required documents: Birth proof, parent's identity proof, address proof." data-mr="जन्म प्रमाणपत्रासाठी ऑनलाइन अर्ज करा. आवश्यक कागदपत्रे: जन्म पुरावा, पालकांचा ओळख पुरावा, पत्ता पुरावा.">Apply for birth certificate online. Required documents: Birth proof, parent's identity proof, address proof.</p>
+                        <ul class="service-features">
+                            <li data-en="Online application" data-mr="ऑनलाइन अर्ज">Online application</li>
+                            <li data-en="Digital document upload" data-mr="डिजिटल कागदपत्र अपलोड">Digital document upload</li>
+                            <li data-en="Status tracking" data-mr="स्थिती ट्रॅकिंग">Status tracking</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <a href="#birth-form" class="btn btn-primary btn-lg" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Death Certificate -->
+            <div class="service-detail-card mb-5" id="death-cert">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="service-detail-title" data-en="Death Certificate" data-mr="मृत्यू प्रमाणपत्र">Death Certificate</h2>
+                        <p class="service-detail-desc" data-en="Apply for death certificate online. Required documents: Death proof, applicant's identity proof, relationship proof." data-mr="मृत्यू प्रमाणपत्रासाठी ऑनलाइन अर्ज करा. आवश्यक कागदपत्रे: मृत्यू पुरावा, अर्जदाराचा ओळख पुरावा, नाते पुरावा.">Apply for death certificate online. Required documents: Death proof, applicant's identity proof, relationship proof.</p>
+                        <ul class="service-features">
+                            <li data-en="Online application" data-mr="ऑनलाइन अर्ज">Online application</li>
+                            <li data-en="Digital document upload" data-mr="डिजिटल कागदपत्र अपलोड">Digital document upload</li>
+                            <li data-en="Status tracking" data-mr="स्थिती ट्रॅकिंग">Status tracking</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <a href="#death-form" class="btn btn-primary btn-lg" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Tax -->
+            <div class="service-detail-card mb-5" id="property-tax">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="service-detail-title" data-en="Property Tax Payment" data-mr="मालमत्ता कर भरणे">Property Tax Payment</h2>
+                        <p class="service-detail-desc" data-en="Pay your property tax online. Enter property ID or search by address to view and pay your tax dues." data-mr="आपला मालमत्ता कर ऑनलाइन भरा. मालमत्ता आयडी प्रविष्ट करा किंवा पत्त्याने शोधा आणि कर देयके पहा आणि भरा.">Pay your property tax online. Enter property ID or search by address to view and pay your tax dues.</p>
+                        <ul class="service-features">
+                            <li data-en="Online payment" data-mr="ऑनलाइन पेमेंट">Online payment</li>
+                            <li data-en="Multiple payment options" data-mr="अनेक पेमेंट पर्याय">Multiple payment options</li>
+                            <li data-en="Instant receipt" data-mr="त्वरित पावती">Instant receipt</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <a href="#property-form" class="btn btn-primary btn-lg" data-en="Pay Now" data-mr="आता भरा">Pay Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water Bill -->
+            <div class="service-detail-card mb-5" id="water-bill">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="service-detail-title" data-en="Water Bill Payment" data-mr="पाणी बिल भरणे">Water Bill Payment</h2>
+                        <p class="service-detail-desc" data-en="Pay your water bill online. Enter connection number to view bill details and make payment." data-mr="आपले पाणी बिल ऑनलाइन भरा. बिल तपशील पाहण्यासाठी आणि पेमेंट करण्यासाठी कनेक्शन नंबर प्रविष्ट करा.">Pay your water bill online. Enter connection number to view bill details and make payment.</p>
+                        <ul class="service-features">
+                            <li data-en="Online payment" data-mr="ऑनलाइन पेमेंट">Online payment</li>
+                            <li data-en="Bill history" data-mr="बिल इतिहास">Bill history</li>
+                            <li data-en="Auto-pay option" data-mr="स्वयं पेमेंट पर्याय">Auto-pay option</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <a href="#water-form" class="btn btn-primary btn-lg" data-en="Pay Now" data-mr="आता भरा">Pay Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Building Plan -->
+            <div class="service-detail-card mb-5" id="building-plan">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="service-detail-title" data-en="Building Plan Approval" data-mr="इमारत योजना मंजुरी">Building Plan Approval</h2>
+                        <p class="service-detail-desc" data-en="Apply for building plan approval online. Upload building plans and required documents for review." data-mr="इमारत योजना मंजुरीसाठी ऑनलाइन अर्ज करा. पुनरावलोकनासाठी इमारत योजना आणि आवश्यक कागदपत्रे अपलोड करा.">Apply for building plan approval online. Upload building plans and required documents for review.</p>
+                        <ul class="service-features">
+                            <li data-en="Online application" data-mr="ऑनलाइन अर्ज">Online application</li>
+                            <li data-en="Document upload" data-mr="कागदपत्र अपलोड">Document upload</li>
+                            <li data-en="Status tracking" data-mr="स्थिती ट्रॅकिंग">Status tracking</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <a href="#building-form" class="btn btn-primary btn-lg" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trade License -->
+            <div class="service-detail-card mb-5" id="trade-license">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="service-detail-title" data-en="Trade License" data-mr="व्यापार परवाना">Trade License</h2>
+                        <p class="service-detail-desc" data-en="Apply for trade license online. Required documents: Business registration, address proof, identity proof." data-mr="व्यापार परवान्यासाठी ऑनलाइन अर्ज करा. आवश्यक कागदपत्रे: व्यवसाय नोंदणी, पत्ता पुरावा, ओळख पुरावा.">Apply for trade license online. Required documents: Business registration, address proof, identity proof.</p>
+                        <ul class="service-features">
+                            <li data-en="Online application" data-mr="ऑनलाइन अर्ज">Online application</li>
+                            <li data-en="Digital document upload" data-mr="डिजिटल कागदपत्र अपलोड">Digital document upload</li>
+                            <li data-en="Renewal reminder" data-mr="नूतनीकरण आठवण">Renewal reminder</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <a href="#trade-form" class="btn btn-primary btn-lg" data-en="Apply Now" data-mr="आता अर्ज करा">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Forms -->
+    <section class="service-forms-section py-5 bg-white" id="service-forms">
+        <div class="container">
+            <h2 class="section-title text-center mb-4" data-en="Apply Online" data-mr="ऑनलाइन अर्ज">Apply Online</h2>
+
+            <!-- Generic form template for each service -->
+            <div class="row g-4">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Birth Certificate Form -->
+                    <div class="service-form-card mb-4" id="birth-form">
+                        <h3 data-en="Birth Certificate Application" data-mr="जन्म प्रमाणपत्र अर्ज">Birth Certificate Application</h3>
+                        <form id="birthForm" class="service-form needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Full Name" data-mr="पूर्ण नाव">Full Name</label>
+                                <input type="text" name="name" class="form-control" required data-en-placeholder="Enter full name" data-mr-placeholder="पूर्ण नाव प्रविष्ट करा">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" data-en="Email (optional)" data-mr="ईमेल (ऐच्छिक)">Email (optional)</label>
+                                    <input type="email" name="email" class="form-control" placeholder="" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" data-en="Mobile Number" data-mr="मोबाईल नंबर">Mobile Number</label>
+                                    <input type="tel" name="mobile" class="form-control" required placeholder="" />
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Address" data-mr="पत्ता">Address</label>
+                                <textarea name="address" class="form-control" rows="2" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Upload Documents (PDF, JPG)" data-mr="कागदपत्र अपलोड करा (PDF, JPG)">Upload Documents (PDF, JPG)</label>
+                                <input type="file" name="documents" accept=".pdf,image/*" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Additional Details" data-mr="अधिक माहिती">Additional Details</label>
+                                <textarea name="details" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3 text-end">
+                                <button type="submit" class="btn btn-primary" data-en="Submit Application" data-mr="अर्ज सादर करा">Submit Application</button>
+                            </div>
+                            <div class="alert alert-success service-success" role="alert" style="display:none;">
+                                <strong data-en="Application submitted successfully!" data-mr="अर्ज यशस्वीरित्या सादर झाला!">Application submitted successfully!</strong>
+                                <div data-en="Your Application ID:" data-mr="आपला अर्ज आयडी:">Your Application ID:</div>
+                                <div class="application-id fw-bold">--</div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Death Certificate Form -->
+                    <div class="service-form-card mb-4" id="death-form">
+                        <h3 data-en="Death Certificate Application" data-mr="मृत्यू प्रमाणपत्र अर्ज">Death Certificate Application</h3>
+                        <form id="deathForm" class="service-form needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Applicant Name" data-mr="अर्जदाराचे नाव">Applicant Name</label>
+                                <input type="text" name="name" class="form-control" required />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" data-en="Email (optional)" data-mr="ईमेल (ऐच्छिक)">Email (optional)</label>
+                                    <input type="email" name="email" class="form-control" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label" data-en="Mobile Number" data-mr="मोबाईल नंबर">Mobile Number</label>
+                                    <input type="tel" name="mobile" class="form-control" required />
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Relationship to Deceased" data-mr="मृत व्यक्तीसंबंध">Relationship to Deceased</label>
+                                <input type="text" name="relationship" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Upload Documents" data-mr="कागदपत्र अपलोड">Upload Documents</label>
+                                <input type="file" name="documents" accept=".pdf,image/*" class="form-control" />
+                            </div>
+                            <div class="mb-3 text-end">
+                                <button type="submit" class="btn btn-primary" data-en="Submit Application" data-mr="अर्ज सादर करा">Submit Application</button>
+                            </div>
+                            <div class="alert alert-success service-success" role="alert" style="display:none;">
+                                <strong data-en="Application submitted successfully!" data-mr="अर्ज यशस्वीरित्या सादर झाला!">Application submitted successfully!</strong>
+                                <div data-en="Your Application ID:" data-mr="आपला अर्ज आयडी:">Your Application ID:</div>
+                                <div class="application-id fw-bold">--</div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Trade / Building / Payment forms (as simple variants) -->
+                    <div class="service-form-card mb-4" id="property-form">
+                        <h3 data-en="Property Tax / Payment" data-mr="मालमत्ता कर / पेमेंट">Property Tax / Payment</h3>
+                        <form id="propertyForm" class="service-form needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Property ID" data-mr="मालमत्ता आयडी">Property ID</label>
+                                <input type="text" name="propertyId" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Payer Name" data-mr="पेयरचे नाव">Payer Name</label>
+                                <input type="text" name="name" class="form-control" required />
+                            </div>
+                            <div class="mb-3 text-end">
+                                <button type="submit" class="btn btn-primary" data-en="Proceed to Pay" data-mr="पे करण्यासाठी पुढे जा">Proceed to Pay</button>
+                            </div>
+                            <div class="alert alert-success service-success" role="alert" style="display:none;">
+                                <strong data-en="Request recorded." data-mr="विनंती नोंद झाली.">Request recorded.</strong>
+                                <div data-en="Your Reference ID:" data-mr="आपला संदर्भ आयडी:">Your Reference ID:</div>
+                                <div class="application-id fw-bold">--</div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="service-form-card mb-4" id="building-form">
+                        <h3 data-en="Building Plan Application" data-mr="इमारत योजना अर्ज">Building Plan Application</h3>
+                        <form id="buildingForm" class="service-form needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Applicant Name" data-mr="अर्जदाराचे नाव">Applicant Name</label>
+                                <input type="text" name="name" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Upload Plan (PDF)" data-mr="योजना अपलोड करा (PDF)">Upload Plan (PDF)</label>
+                                <input type="file" name="plan" accept=".pdf" class="form-control" required />
+                            </div>
+                            <div class="mb-3 text-end">
+                                <button type="submit" class="btn btn-primary" data-en="Submit Application" data-mr="अर्ज सादर करा">Submit Application</button>
+                            </div>
+                            <div class="alert alert-success service-success" role="alert" style="display:none;">
+                                <strong data-en="Application submitted successfully!" data-mr="अर्ज यशस्वीरित्या सादर झाला!">Application submitted successfully!</strong>
+                                <div data-en="Your Application ID:" data-mr="आपला अर्ज आयडी:">Your Application ID:</div>
+                                <div class="application-id fw-bold">--</div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="service-form-card mb-4" id="trade-form">
+                        <h3 data-en="Trade License Application" data-mr="व्यापार परवाना अर्ज">Trade License Application</h3>
+                        <form id="tradeForm" class="service-form needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Business Name" data-mr="व्यवसायाचे नाव">Business Name</label>
+                                <input type="text" name="business" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" data-en="Owner Name" data-mr="मालकाचे नाव">Owner Name</label>
+                                <input type="text" name="owner" class="form-control" required />
+                            </div>
+                            <div class="mb-3 text-end">
+                                <button type="submit" class="btn btn-primary" data-en="Submit Application" data-mr="अर्ज सादर करा">Submit Application</button>
+                            </div>
+                            <div class="alert alert-success service-success" role="alert" style="display:none;">
+                                <strong data-en="Application submitted successfully!" data-mr="अर्ज यशस्वीरित्या सादर झाला!">Application submitted successfully!</strong>
+                                <div data-en="Your Application ID:" data-mr="आपला अर्ज आयडी:">Your Application ID:</div>
+                                <div class="application-id fw-bold">--</div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer py-5 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Contact Information" data-mr="संपर्क माहिती">Contact Information</h5>
+                    <ul class="footer-list">
+                        <li><i class="fas fa-map-marker-alt me-2"></i><span data-en="Vita Municipal Corporation, Vita, Maharashtra" data-mr="विटा नगरपालिका, विटा, महाराष्ट्र">Vita Municipal Corporation, Vita, Maharashtra</span></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+91234567890">+91 234 567 890</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:info@vitamunicipal.gov.in">info@vitamunicipal.gov.in</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title" data-en="Quick Links" data-mr="द्रुत लिंक">Quick Links</h5>
+                    <ul class="footer-list">
+                        <li><a href="../index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+                        <li><a href="services.html" data-en="Services" data-mr="सेवा">Services</a></li>
+                        <li><a href="complaints.html" data-en="Complaints" data-mr="तक्रारी">Complaints</a></li>
+                        <li><a href="notices.html" data-en="Notices" data-mr="सूचना">Notices</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title" data-en="Office Hours" data-mr="कार्यालयीन वेळ">Office Hours</h5>
+                    <ul class="footer-list">
+                        <li data-en="Monday to Friday: 9:00 AM - 6:00 PM" data-mr="सोमवार ते शुक्रवार: सकाळी ९:०० - संध्याकाळी ६:००">Monday to Friday: 9:00 AM - 6:00 PM</li>
+                        <li data-en="Saturday: 9:00 AM - 2:00 PM" data-mr="शनिवार: सकाळी ९:०० - दुपारी २:००">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li data-en="Sunday: Closed" data-mr="रविवार: बंद">Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0" data-en="&copy; 2024 Vita Municipal Corporation. All rights reserved." data-mr="&copy; २०२४ विटा नगरपालिका. सर्व हक्क सुरक्षित.">&copy; 2024 Vita Municipal Corporation. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
+
+
+
+

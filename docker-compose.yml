@@ -1,0 +1,113 @@
+version: '3.8'
+
+services:
+  # Database
+  db:
+    image: postgres:15-alpine
+    container_name: smart-municipal-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-municipal}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secure_password_change_me}
+      POSTGRES_DB: ${DB_NAME:-smart_municipal}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-municipal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smart-municipal-net
+
+  # Python AI Service
+  ai-service:
+    build:
+      context: ./smart-municipal-ai
+      dockerfile: Dockerfile
+    container_name: smart-municipal-ai
+    environment:
+      PYTHONUNBUFFERED: 1
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./smart-municipal-ai/logs:/app/logs
+      - ./smart-municipal-ai/models:/app/models
+    depends_on:
+      - db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - smart-municipal-net
+    restart: unless-stopped
+
+  # Node.js Backend API
+  backend:
+    build:
+      context: ./smart-municipal-backend
+      dockerfile: Dockerfile
+    container_name: smart-municipal-backend
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DB_HOST: db
+      DB_USER: ${DB_USER:-municipal}
+      DB_PASSWORD: ${DB_PASSWORD:-secure_password_change_me}
+      DB_NAME: ${DB_NAME:-smart_municipal}
+      DB_PORT: 5432
+      AI_API_BASE_URL: http://ai-service:8000/api/prediction
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-this-secret-key}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-this-refresh-secret}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-your-email@gmail.com}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-your-app-password}
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./smart-municipal-backend/logs:/app/logs
+      - ./smart-municipal-backend/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - smart-municipal-net
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy (optional, for production)
+  nginx:
+    image: nginx:alpine
+    container_name: smart-municipal-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - backend
+    networks:
+      - smart-municipal-net
+    restart: unless-stopped
+    profiles:
+      - production
+
+volumes:
+  postgres_data:
+
+networks:
+  smart-municipal-net:
+    driver: bridge
